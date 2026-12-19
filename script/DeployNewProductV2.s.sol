@@ -171,6 +171,21 @@ contract DeployNewProductV2 is Script {
     function _getConfig(string memory product, string memory network) internal pure returns (Config memory) {
         bytes32 key = keccak256(abi.encodePacked(product, "-", network));
 
+        // ── Ethereum Mainnet ───────────────────────────────────────
+
+        if (key == keccak256("avPRIME-ethereum")) {
+            return Config({
+                tokenName: "avPRIME MAX",
+                tokenSymbol: "avPRIMEx",
+                chainId: 1,
+                depositToken: 0xfC570b5A9509cDfF843cc587bbb29cD6b0cacAf3, // avPRIME on Ethereum
+                treasury: 0xB6EbE02C696ef9794DDddCded700dB8A58043117, // MAX avPRIME - Mint Deposit Vault
+                serviceWallet: 0xAF6fd55A83B0F85b4f330E2B25512C2b669786D2, // Avant Bot (Ethereum)
+                priceServiceWallet: 0xAF6fd55A83B0F85b4f330E2B25512C2b669786D2, // Avant Bot (Ethereum)
+                fordefiAdmin: 0xd4d23209aaE8630bf386b7393763a5b7865e57cb // Fordefi admin (same as all chains)
+            });
+        }
+
         // ── Ink Mainnet ────────────────────────────────────────────
 
         if (key == keccak256("avkBTC-ink")) {
