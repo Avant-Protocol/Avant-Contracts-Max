@@ -49,15 +49,11 @@ contract DeployAvPrimeV2Test is Test {
         deployer = vm.addr(pk);
         vm.deal(deployer, 10 ether);
 
-        vm.setEnv("PRIVATE_KEY", vm.toString(bytes32(pk)));
-        vm.setEnv("PRODUCT", "avPRIME");
-        vm.setEnv("NETWORK", "ethereum");
-
         uint64 startNonce = vm.getNonce(deployer);
         script = new DeployNewProductV2();
-        script.run();
+        script.runFor("avPRIME", "ethereum", pk);
 
-        // Deterministic CREATE ordering inside DeployNewProductV2.run():
+        // Deterministic CREATE ordering inside DeployNewProductV2.runFor():
         // +0: SimpleToken impl, +1: SimpleToken proxy,
         // +2: PriceStorage impl, +3: PriceStorage proxy, +4: ps.grantRole,
         // +5: RequestsManagerV2, +6..+8: role grants.
