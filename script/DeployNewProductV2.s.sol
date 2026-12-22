@@ -66,12 +66,15 @@ contract DeployNewProductV2 is Script {
     }
 
     function run() public {
-        Config memory cfg = _getConfig(vm.envString("PRODUCT"), vm.envString("NETWORK"));
+        runFor(vm.envString("PRODUCT"), vm.envString("NETWORK"), vm.envUint("PRIVATE_KEY"));
+    }
+
+    function runFor(string memory product, string memory network, uint256 deployerPrivateKey) public {
+        Config memory cfg = _getConfig(product, network);
 
         if (block.chainid != cfg.chainId) revert("wrong chain for NETWORK");
         require(cfg.depositToken.code.length > 0, "deposit token has no code");
 
-        uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
         address deployer = vm.addr(deployerPrivateKey);
         console.log("Deployer: %s", deployer);
         console.log("Token:    %s (%s)", cfg.tokenName, cfg.tokenSymbol);
@@ -195,6 +198,19 @@ contract DeployNewProductV2 is Script {
                 chainId: 57073,
                 depositToken: 0x8c4774fC52477fE4bDB46a5189bFeccA64BAD5f2, // avkBTC on Ink
                 treasury: 0xEbB8261a0019a8bd9786c305356Af12c536ceAF8, // MAX avkBTC - Mint Deposit Vault
+                serviceWallet: 0x18cd66C419B89E3204E9C53FBd167244485975B5, // Avant Bot (Ink)
+                priceServiceWallet: 0x18cd66C419B89E3204E9C53FBd167244485975B5, // Avant Bot (Ink)
+                fordefiAdmin: 0xd4d23209aaE8630bf386b7393763a5b7865e57cb // Fordefi admin (same as all chains)
+            });
+        }
+
+        if (key == keccak256("avkBTCplus-ink")) {
+            return Config({
+                tokenName: "avkBTC PLUS",
+                tokenSymbol: "avkBTC+",
+                chainId: 57073,
+                depositToken: 0x8c4774fC52477fE4bDB46a5189bFeccA64BAD5f2, // avkBTC on Ink
+                treasury: 0x28fa233FF13e00CCf68E924Eb8F137E041ED4231, // PLUS avkBTC - Mint Deposit Vault
                 serviceWallet: 0x18cd66C419B89E3204E9C53FBd167244485975B5, // Avant Bot (Ink)
                 priceServiceWallet: 0x18cd66C419B89E3204E9C53FBd167244485975B5, // Avant Bot (Ink)
                 fordefiAdmin: 0xd4d23209aaE8630bf386b7393763a5b7865e57cb // Fordefi admin (same as all chains)

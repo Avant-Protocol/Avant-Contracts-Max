@@ -41,12 +41,12 @@ jobs:
 
       - name: Run Forge tests
         run: |
-          forge test -vvv --no-match-contract 'DeploymentTest|DeployAvETHPlusV2Test|DeployAvPrimeV2Test'
+          forge test -vvv --no-match-contract 'DeploymentTest|DeployAvETHPlusV2Test|DeployAvPrimeV2Test|DeployAvkBtcPlusV2Test'
         id: test
 
       - name: Run artifact-deploy tests
         env:
           FOUNDRY_PROFILE: artifact-deploy
         run: |
-          forge test -vvv --match-contract 'DeployAvPrimeV2Test'
+          forge test -vvv --match-contract 'DeployAvPrimeV2Test|DeployAvkBtcPlusV2Test'
         id: artifact-test
